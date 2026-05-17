@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Ant Colony MMO RTS Demo</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Ant Colony RTS Demo</h1>
+        <p id="phaseLabel">Preparing colony...</p>
+      </div>
+      <div class="timer" aria-live="polite">
+        <span id="phaseName">Gather</span>
+        <strong id="phaseTimer">05:00</strong>
+      </div>
+    </header>
+
+    <main class="game-shell">
+      <aside class="player-panel" id="player1Panel" aria-label="Player 1 controls"></aside>
+
+      <section class="stage" aria-label="Game board">
+        <canvas id="gameCanvas" width="1280" height="720"></canvas>
+        <div class="stage-hint" id="stageHint"></div>
+      </section>
+
+      <aside class="player-panel" id="player2Panel" aria-label="Player 2 controls"></aside>
+    </main>
+
+    <footer class="command-row">
+      <button id="pauseButton" type="button">Pause</button>
+      <button id="skipButton" type="button">Skip Phase</button>
+      <button id="restartButton" type="button">Restart</button>
+      <span>Keyboard: Space pauses, N skips the current phase.</span>
+    </footer>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>
